@@ -14,8 +14,7 @@
 | Integrante | Contribuciones |
 |---|---|
 | Christian Astorga | Desarrollo Android, Kotlin, Jetpack Compose, Room, Retrofit, integración y verificación de microservicios, generación del APK firmado. |
-| Benjamin Leiva | Preparación y presentación del video pitch del proyecto. | pruebas unitarias y CRUD
-
+| Benjamín Leiva | Preparación y presentación del video pitch del proyecto, pruebas unitarias y CRUD. | 
 ## 3. Descripción
 
 VITAIROS-M es una aplicación móvil de bienestar emocional que permite registrar estados de ánimo, consultar profesionales, gestionar citas y acceder a herramientas de orientación emocional.
