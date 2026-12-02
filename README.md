@@ -314,6 +314,9 @@ Informe:
 app/build/reports/kover/html/index.html
 
 ## 17. APK firmado
+### Evidencia del APK firmado y almacén JKS
+<img width="1075" height="766" alt="image" src="https://github.com/user-attachments/assets/62c2c3ec-a22c-4870-b7f8-35d8b3046b34" />
+
 
 Generar el APK Release:
 
