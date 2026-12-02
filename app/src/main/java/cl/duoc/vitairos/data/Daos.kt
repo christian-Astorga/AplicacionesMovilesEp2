@@ -14,7 +14,8 @@ interface UserDao {
 
 @Dao
 interface CheckInDao {
-    @Insert suspend fun insert(c: CheckInEntity): Long
+    @Query("DELETE FROM checkins WHERE userId = :uid") suspend fun clearUser(uid: Int)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insert(c: CheckInEntity): Long
     @Update suspend fun update(c: CheckInEntity)
     @Delete suspend fun delete(c: CheckInEntity)
     @Query("SELECT * FROM checkins WHERE userId = :uid ORDER BY createdAt DESC") fun observe(uid: Int): Flow<List<CheckInEntity>>
@@ -24,7 +25,7 @@ interface CheckInDao {
 
 @Dao
 interface ProfessionalDao {
-    @Insert suspend fun insertAll(vararg p: ProfessionalEntity)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertAll(vararg p: ProfessionalEntity)
     @Query("SELECT COUNT(*) FROM professionals") suspend fun count(): Int
     @Query("SELECT * FROM professionals ORDER BY name") fun observeAll(): Flow<List<ProfessionalEntity>>
     @Query("SELECT * FROM professionals WHERE id = :id") suspend fun get(id: Int): ProfessionalEntity?
@@ -32,7 +33,9 @@ interface ProfessionalDao {
 
 @Dao
 interface AppointmentDao {
-    @Insert suspend fun insert(a: AppointmentEntity): Long
+    @Query("DELETE FROM appointments WHERE userId = :uid") suspend fun clearUser(uid: Int)
+    @Delete suspend fun delete(a: AppointmentEntity)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insert(a: AppointmentEntity): Long
     @Update suspend fun update(a: AppointmentEntity)
     @Query("SELECT * FROM appointments WHERE userId = :uid ORDER BY createdAt DESC") fun observeByUser(uid: Int): Flow<List<AppointmentEntity>>
     @Query("SELECT * FROM appointments WHERE shareContext = 1 AND status != 'Cancelada' ORDER BY createdAt DESC") fun observeShared(): Flow<List<AppointmentEntity>>

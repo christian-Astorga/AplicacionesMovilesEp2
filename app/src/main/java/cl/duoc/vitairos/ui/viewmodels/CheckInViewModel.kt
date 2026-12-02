@@ -17,10 +17,16 @@ data class CheckInUi(
     val saved: Boolean = false, val critical: Boolean = false, val editingId: Int? = null
 )
 
-class CheckInViewModel(app: Application) : AndroidViewModel(app) {
-    private val a = app as VitairosApp
-    private val repo = a.repo
-    private val uid = a.prefs.getInt("uid", 0)
+class CheckInViewModel(app: Application, private val repo: cl.duoc.vitairos.data.VitairosRepository, private val uid: Int) : AndroidViewModel(app) {
+    constructor(app: Application) : this(app, (app as VitairosApp).repo, (app as VitairosApp).prefs.getInt("uid", 0))
+    private val _error = MutableStateFlow<String?>(null)
+    val error = _error.asStateFlow()
+    private fun remoteAction(block: suspend () -> Unit) = viewModelScope.launch {
+        _error.value = null
+        try { block() } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (e: Exception) { _error.value = "No se pudo completar la operación. Revisa Spring Boot y vuelve a sincronizar." }
+    }
+
 
     val history: StateFlow<List<CheckInEntity>> = repo.observeCheckIns(uid)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
@@ -49,7 +55,7 @@ class CheckInViewModel(app: Application) : AndroidViewModel(app) {
         val s = _ui.value
         if (s.mood == null) { _ui.update { it.copy(moodError = "Elige cómo te sientes para guardar") }; return }
         if (s.note.length > Catalogs.NOTE_MAX) { _ui.update { it.copy(noteError = "Máximo ${Catalogs.NOTE_MAX} caracteres") }; return }
-        viewModelScope.launch {
+        remoteAction {
             val now = System.currentTimeMillis()
             if (s.editingId != null) {
                 repo.getCheckIn(s.editingId)?.let {
@@ -64,5 +70,5 @@ class CheckInViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun delete(c: CheckInEntity) = viewModelScope.launch { repo.deleteCheckIn(c) }
+    fun delete(c: CheckInEntity) = remoteAction { repo.deleteCheckIn(c) }
 }
