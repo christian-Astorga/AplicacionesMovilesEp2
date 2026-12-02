@@ -14,7 +14,7 @@
 | Integrante | Contribuciones |
 |---|---|
 | Christian Astorga | Desarrollo Android, Kotlin, Jetpack Compose, Room, Retrofit, integración y verificación de microservicios, pruebas unitarias y generación del APK firmado. |
-| Benjamin Leiva | Desarrollo de pruebas unitarias y preparación del video pitch del proyecto. |
+| Benjamin Leiva | Preparación y presentación del video pitch del proyecto. |
 
 ## 3. Descripción
 
@@ -392,27 +392,25 @@ El APK y el JKS fueron generados y comprobados el 01/12/2026.
 
 ## 20. GitHub y trabajo colaborativo
 
-Repositorio público:
+**Repositorio:** https://github.com/christian-Astorga/AplicacionesMovilesEp2
 
-Pendiente de incorporar enlace verificado.
+**Rama de entrega EP4-EP5:** https://github.com/christian-Astorga/AplicacionesMovilesEp2/tree/EP4-EP5
 
-Se documentarán las contribuciones reales de ambos integrantes mediante el historial de commits.
+El proyecto se encuentra publicado en la rama EP4-EP5, conservando el historial anterior del repositorio.
 
-## 21. Planificación Trello
+Commit de integración EP4-EP5:
 
-Tablero:
+`7b678461c5a332c2b2b30903818c80c691578c95`
 
-Pendiente de incorporar enlace verificado.
+## 21. Video pitch
 
-Se incorporarán las evidencias reales de distribución de tareas y seguimiento del proyecto.
+**Responsable:** Benjamin Leiva.
 
-## 22. Video pitch
+Benjamin Leiva estará a cargo de preparar, grabar y subir el video pitch del proyecto para su presentación académica.
 
-Responsable: Benjamin Leiva.
+El enlace del video se incorporará una vez que esté publicado.
 
-El video presenta el proyecto y sus funcionalidades principales para la evaluación académica.
-
-## 23. Evidencias
+## 22. Evidencias
 
 Se incorporarán capturas reales correspondientes a:
 
@@ -428,6 +426,13 @@ Se incorporarán capturas reales correspondientes a:
 - Verificación de firma digital.
 - Certificado JKS.
 
+## 23. Conclusión
+
+VITAIROS-M integra una aplicación Android desarrollada con Kotlin y Jetpack Compose, tres microservicios Spring Boot independientes, persistencia local mediante Room y consumo de una API externa mediante Retrofit.
+
+La aplicación cuenta con operaciones CRUD verificadas, 38 pruebas unitarias exitosas, cobertura de líneas del 81,3% y un APK con firma digital válida.
+
+El proyecto se encuentra publicado en GitHub y contempla la presentación del video pitch como parte de la evaluación académica.
 ## 24. Conclusión
 
 VITAIROS-M integra una aplicación Android desarrollada con Kotlin y Jetpack Compose, tres microservicios Spring Boot independientes, persistencia local mediante Room y consumo de una API externa mediante Retrofit.
