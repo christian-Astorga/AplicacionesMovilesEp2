@@ -13,8 +13,8 @@
 
 | Integrante | Contribuciones |
 |---|---|
-| Christian Astorga | Desarrollo Android, Kotlin, Jetpack Compose, Room, Retrofit, integración y verificación de microservicios, pruebas unitarias y generación del APK firmado. |
-| Benjamin Leiva | Preparación y presentación del video pitch del proyecto. |
+| Christian Astorga | Desarrollo Android, Kotlin, Jetpack Compose, Room, Retrofit, integración y verificación de microservicios, generación del APK firmado. |
+| Benjamin Leiva | Preparación y presentación del video pitch del proyecto. | pruebas unitarias y CRUD
 
 ## 3. Descripción
 
