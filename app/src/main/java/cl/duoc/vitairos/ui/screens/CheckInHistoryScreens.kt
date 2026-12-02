@@ -41,6 +41,7 @@ import java.time.LocalDate
 @Composable
 fun CheckInScreen(nav: NavHostController, editId: Int) {
     val vm: CheckInViewModel = viewModel()
+    val remoteError by vm.error.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
     val s by vm.ui.collectAsStateWithLifecycle()
     LaunchedEffect(editId) { vm.load(editId) }
@@ -52,6 +53,7 @@ fun CheckInScreen(nav: NavHostController, editId: Int) {
 
     MainScaffold(nav, if (s.editingId != null) "Editar registro" else "Check-in") { pad ->
         Column(Modifier.padding(pad).padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            remoteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             if (s.saved && !s.critical) {
                 // Feedback empático y accionable + "Tu próximo paso"
                 AnimatedVisibility(visible = true) {
@@ -108,6 +110,7 @@ fun CheckInScreen(nav: NavHostController, editId: Int) {
 @Composable
 fun HistoryScreen(nav: NavHostController) {
     val vm: CheckInViewModel = viewModel()
+    val remoteError by vm.error.collectAsStateWithLifecycle()
     val list by vm.history.collectAsStateWithLifecycle()
     var toDelete by remember { mutableStateOf<CheckInEntity?>(null) }
     val week = (6 downTo 0).map { LocalDate.now().minusDays(it.toLong()) }
@@ -115,6 +118,7 @@ fun HistoryScreen(nav: NavHostController) {
     MainScaffold(nav, "Mi bitácora", tab = false) { pad ->
         LazyColumn(Modifier.padding(pad).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(vertical = 12.dp)) {
+            remoteError?.let { message -> item { Text(message, color = MaterialTheme.colorScheme.error) } }
             if (list.isEmpty()) item { EmptyState("Aún no tienes registros. Haz tu primer check-in cuando quieras.") }
             items(list, key = { it.id }) { c ->
                 val (label, emoji) = Catalogs.MOODS[c.mood - 1]

@@ -1,15 +1,42 @@
+
+# Android Studio
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.idea/
+.gradle/
+.kotlin/
 local.properties
+.DS_Store
+
+# Archivos de compilacion Android
+**/build/
+.externalNativeBuild/
+.cxx/
+captures/
+*.apk
+*.aab
+
+# Spring Boot y Maven
+**/target/
+*.mv.db
+*.trace.db
+*.log
+
+# Claves privadas y configuracion de firma
+*.jks
+*.keystore
+keystore.properties
+key.properties
+signing.properties
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Entrega privada
+/entrega/
+
+# Archivos temporales
+*.tmp
+*.bak
+Thumbs.db

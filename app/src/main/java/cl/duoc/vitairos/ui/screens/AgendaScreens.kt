@@ -32,6 +32,7 @@ import cl.duoc.vitairos.utils.fakeSlots
 @Composable
 fun ProfessionalsScreen(nav: NavHostController) {
     val ag: AgendaViewModel = viewModel()
+    val remoteError by ag.error.collectAsStateWithLifecycle()
     val pros by ag.professionals.collectAsStateWithLifecycle()
     var q by rememberSaveable { mutableStateOf("") }
     val shown = pros.filter { q.isBlank() || normalize(it.name + it.specialties + it.role).contains(normalize(q)) }
@@ -66,6 +67,7 @@ fun ProfessionalsScreen(nav: NavHostController) {
 @Composable
 fun BookingScreen(nav: NavHostController, proId: Int) {
     val ag: AgendaViewModel = viewModel()
+    val remoteError by ag.error.collectAsStateWithLifecycle()
     val pro by produceState<ProfessionalEntity?>(null, proId) { value = ag.professional(proId) }
     val slots = remember { fakeSlots() }
     var slot by rememberSaveable { mutableStateOf<String?>(null) }
@@ -79,6 +81,7 @@ fun BookingScreen(nav: NavHostController, proId: Int) {
         val p = pro
         if (p == null) { EmptyState("Profesional no encontrado", Modifier.padding(pad)); return@MainScaffold }
         Column(Modifier.padding(pad).padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            remoteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             Text(p.name, style = MaterialTheme.typography.titleLarge)
             Text("${p.role} · ${p.specialties}")
             Text("Perfil ficticio de demostración.", style = MaterialTheme.typography.bodySmall)
@@ -92,7 +95,7 @@ fun BookingScreen(nav: NavHostController, proId: Int) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     // Corrección 2: onClick = {} en lugar de null
-                    RadioButton(selected = (slot == s), onClick = {})
+                    RadioButton(selected = (slot == s), onClick = { slot = s })
                     Text(s, Modifier.padding(start = 8.dp))
                 }
             }
@@ -107,7 +110,7 @@ fun BookingScreen(nav: NavHostController, proId: Int) {
             ) {
                 Text("Autorizo asociar una guía de contexto (resumen de mis check-ins) a esta cita", Modifier.weight(1f))
                 // Corrección 3: onCheckedChange = {} en lugar de null
-                Switch(checked = share, onCheckedChange = {})
+                Switch(checked = share, onCheckedChange = { share = it })
             }
             GradientButton("Revisar y confirmar", { tried = true; if (slot != null && ag.reasonError(reason) == null) confirm = true }, enabled = slot != null)
             if (slot == null) Text("Elige un bloque horario para continuar.", style = MaterialTheme.typography.bodySmall)
@@ -134,10 +137,12 @@ private fun statusIcon(s: String): ImageVector = when (s) {
 @Composable
 fun AppointmentsScreen(nav: NavHostController) {
     val ag: AgendaViewModel = viewModel()
+    val remoteError by ag.error.collectAsStateWithLifecycle()
     val list by ag.appointments.collectAsStateWithLifecycle()
     MainScaffold(nav, "Mis citas") { pad ->
         LazyColumn(Modifier.padding(pad).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(vertical = 12.dp)) {
+            remoteError?.let { message -> item { Text(message, color = MaterialTheme.colorScheme.error) } }
             item { GradientButton("Explorar profesionales", { nav.navigate("professionals") }) }
             if (list.isEmpty()) item { EmptyState("Aún no tienes citas. Explora profesionales para solicitar una.") }
             items(list, key = { it.id }) { a ->
@@ -145,12 +150,16 @@ fun AppointmentsScreen(nav: NavHostController) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(a.professionalName, style = MaterialTheme.typography.titleMedium)
                         Text(a.slot)
+                        var deleting by remember { mutableStateOf(false) }
+                        TextButton(onClick = { deleting = true }) { Text("Eliminar cita") }
+                        if (deleting) ConfirmDialog("¿Eliminar cita?", "Se eliminará del servidor.", { ag.delete(a); deleting = false }, { deleting = false })
                         Text("Motivo: ${a.reason}", style = MaterialTheme.typography.bodySmall)
                         AssistChip(onClick = {}, label = { Text(a.status) }, leadingIcon = { Icon(statusIcon(a.status), null) })
                         if (a.shareContext && a.status != Status.CANCELLED)
                             Text("Guía de contexto asociada: disponible para revisión profesional.", style = MaterialTheme.typography.bodySmall)
                         if (a.status != Status.CANCELLED && a.status != Status.DONE) {
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                TextButton(onClick = { ag.reschedule(a, fakeSlots().first { it != a.slot }) }) { Text("Reprogramar (demo)") }
                                 TextButton(onClick = { ag.setStatus(a, Status.CANCELLED) }) { Text("Cancelar") }
                                 if (a.status == Status.REQUESTED) TextButton(onClick = { ag.setStatus(a, Status.CONFIRMED) }) { Text("Simular confirmación (demo)") }
                             }
