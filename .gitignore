@@ -40,3 +40,15 @@ signing.properties
 *.tmp
 *.bak
 Thumbs.db
+
+# SQLite y archivos privados
+*.sqlite
+*.sqlite-*
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.jks
+*.keystore
+**/target/
+entrega/
